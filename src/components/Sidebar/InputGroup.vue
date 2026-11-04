@@ -172,8 +172,8 @@
 
 <script>
 import VueColor from 'vue-color'
-import Gradient from './Gradient';
-import TextureInput from './TextureInput';
+import Gradient from './Gradient.vue';
+import TextureInput from './TextureInput.vue';
 import Checkbox from '../Form/Checkbox.vue'
 import EventPicker from './EventPicker.vue'
 import {

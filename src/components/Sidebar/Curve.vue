@@ -92,7 +92,7 @@
 
 
 <script>
-	import InputGroup from './InputGroup'
+	import InputGroup from './InputGroup.vue'
 	import registerEdit from '../../edits'
 	import {calculateOffset, convertTouchEvent} from './../../util'
 	import Vue from 'vue'

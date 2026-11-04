@@ -34,14 +34,14 @@
 <script>
 import {downloadFile} from '../export'
 import {importFile,	loadPreset,	startNewProject} from '../import'
-import {View} from './Preview'
+import {View} from './Preview.vue'
 
 import vscode from '../vscode_extension'
 import { Share2, HelpCircle, FilePlus, CheckSquare, Square, Camera, FileUp, Save, MessagesSquare, BookOpenCheck, Sigma, Bug, LineChart, PlaySquare, File } from 'lucide-vue'
 import { shareParticle } from '../share'
 import { generateFile } from '../export'
 import { Texture } from '../texture_edit'
-import { Options, OptionValues, setOption } from '../options'
+import { setOption } from '../options'
 const isVSCExtension = !!vscode;
 
 function openLink(link) {

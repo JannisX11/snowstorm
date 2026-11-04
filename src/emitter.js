@@ -1,7 +1,7 @@
 import { Texture } from './texture_edit';
 import vscode from './vscode_extension'
 import Wintersky from 'wintersky'
-import {View} from './components/Preview'
+import {View} from './components/Preview.vue'
 import { EventSubEffects } from './event_sub_effects';
 import { bbuid } from './util';
 

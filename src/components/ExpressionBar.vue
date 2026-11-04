@@ -12,7 +12,7 @@
 </template>
 
 <script>
-import App from "./App";
+import App from "./App.vue";
 
 import getAutocompleteData from './../molang_autocomplete'
 import 'root/packages/vue-prism-editor/dist/prismeditor.min.css';

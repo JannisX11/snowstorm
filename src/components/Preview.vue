@@ -70,7 +70,7 @@
     import * as THREE from 'three';
     import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
     import {Emitter, Scene, initParticles} from './../emitter';
-    import {validate} from './WarningDialog'
+    import {validate} from './WarningDialog.vue'
     import {OptionValues} from './../options'
     import {
         FlipVertical2,

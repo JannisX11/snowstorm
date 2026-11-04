@@ -1,6 +1,6 @@
 import registerEdit from './edits'
 
-import {ExpandedInput} from './components/ExpressionBar'
+import {ExpandedInput} from './components/ExpressionBar.vue'
 import { Config, Emitter } from './emitter'
 import { Texture } from './texture_edit';
 import { trimFloatNumber, guid } from './util';

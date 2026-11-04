@@ -1,9 +1,9 @@
 import {guid, IO, pathToExtension} from './util'
 import {Config, QuickSetup, Emitter} from './emitter'
 import vscode from './vscode_extension'
-import {ExpandedInput} from './components/ExpressionBar'
+import {ExpandedInput} from './components/ExpressionBar.vue'
 import Data, {forEachInput} from './input_structure'
-import {View} from './components/Preview'
+import {View} from './components/Preview.vue'
 
 import FireSample from '../examples/fire.particle.json'
 import LoadingSample from '../examples/loading.particle.json'

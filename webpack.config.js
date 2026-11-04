@@ -1,8 +1,8 @@
-let mix = require('laravel-mix');
 let path = require('path');
 let fs = require('fs');
 let {WebpackBundleSizeAnalyzerPlugin} = require('webpack-bundle-size-analyzer');
 const {DefinePlugin} = require('webpack')
+const { VueLoaderPlugin } = require('vue-loader')
 
 process.argv.push('--https')
 
@@ -15,24 +15,41 @@ if (process.env.NODE_ENV == 'development' && __dirname.includes('snowstorm\\snow
 	alias['wintersky'] = path.join(__dirname, './../wintersky/dist/wintersky.esm.js')
 }
 
-mix.webpackConfig({
+module.exports = {
+	mode: 'production',
+	target: 'node',
+	entry: './src/app.js',
+	output: {
+		filename: 'app.js',
+		path: path.resolve(__dirname, 'dist')
+	},
+	resolveLoader: {
+		modules: ['node_modules', path.resolve(__dirname, 'loaders')]
+	},
     module: {
         rules: [
+			{
+				test: /\.vue$/,
+				loader: 'vue-loader',
+				options: {
+					optimizeSSR: false
+				}
+			},
 			{
 				test: /\.tsx?$/,
 				use: "ts-loader",
 				exclude: /node_modules/,
 			},
 			{
-				test: /\.png/,
+				test: /\.(jpg|png|tga|svg)$/,
 				type: 'asset/inline',
-				generator: {
-					dataUrl: content => {
-						let path = './dist' + content.toString().split('"')[1].replace(/\?.*/, '');
-						let base64 = require('fs').readFileSync(path, {encoding: 'base64'});
-						return 'data:image/png;base64,' + base64;
-					}
-				}
+			},
+			{
+				test: /\.css$/,
+				use: [
+					'vue-style-loader',
+					'css-loader'
+				]
 			}
 		],
 	},
@@ -42,6 +59,7 @@ mix.webpackConfig({
 		alias
 	},
 	plugins: [
+		new VueLoaderPlugin(),
         new DefinePlugin({
             VERSION: `"${require('./package.json').version}"`
         }),
@@ -52,11 +70,5 @@ mix.webpackConfig({
 		port: 3000,
 		open: true
 	}
-});
+};
 
-mix.js('src/app.js', 'dist/')
-	.vue()
-	.setPublicPath('dist')
-	.after(() => {
-		fs.copyFileSync('./dist/app.js', './vscode_extension/snowstorm/app.js')
-	});

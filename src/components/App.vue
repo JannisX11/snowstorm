@@ -47,14 +47,14 @@
 
 <script>
 import Vue from 'vue';
-import MenuBar from './MenuBar';
-import Sidebar from './Sidebar';
-import HelpPanel from './HelpPanel';
-import Preview from './Preview';
-import CodeViewer from './CodeViewer';
-import WarningDialog from './WarningDialog'
-import ExpressionBar from './ExpressionBar'
-import InfoBox from './InfoBox'
+import MenuBar from './MenuBar.vue';
+import Sidebar from './Sidebar.vue';
+import HelpPanel from './HelpPanel.vue';
+import Preview from './Preview.vue';
+import CodeViewer from './CodeViewer.vue';
+import WarningDialog from './WarningDialog.vue';
+import ExpressionBar from './ExpressionBar.vue';
+import InfoBox from './InfoBox.vue';
 import vscode from '../vscode_extension';
 import {SlidersHorizontal, FileJson, Move3D, HelpCircle} from 'lucide-vue'
 import Logo from './Sidebar/Logo.vue';

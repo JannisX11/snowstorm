@@ -61,9 +61,9 @@
 </template>
 
 <script>
-import Logo from './Sidebar/Logo'
-import InputGroup from './Sidebar/InputGroup';
-import curve from './Sidebar/Curve';
+import Logo from './Sidebar/Logo.vue'
+import InputGroup from './Sidebar/InputGroup.vue';
+import curve from './Sidebar/Curve.vue';
 import QuickSetup from './Sidebar/QuickSetup.vue';
 import {Curve, updateCurvesPanel} from './../curves'
 
