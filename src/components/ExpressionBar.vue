@@ -15,11 +15,12 @@
 import App from "./App.vue";
 
 import getAutocompleteData from './../molang_autocomplete'
-import 'root/packages/vue-prism-editor/dist/prismeditor.min.css';
-import Prism from 'prismjs/components/prism-core';
-import {PrismEditor} from "root/packages/vue-prism-editor";
-import "prismjs/themes/prism-okaidia.css";
-import Languages from './../languages';
+// import 'root/packages/vue-prism-editor/dist/prismeditor.min.css';
+// import Prism from 'prismjs/components/prism-core';
+// import {PrismEditor} from "root/packages/vue-prism-editor";
+// import "prismjs/themes/prism-okaidia.css";
+// import Languages from './../languages';
+import PrismEditor from './PrismEditor.vue'
 
 const ExpandedInput = {
 	input: 0,

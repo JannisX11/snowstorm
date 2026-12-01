@@ -11,8 +11,8 @@
             </svg>
             <ul class="curve_controls" v-if="curve.config.mode !== 'bezier_chain'">
                 <li class="curve_add" v-if="curve.config.mode !== 'bezier'" :key="'add_0'" @click="addNode(0, $event)"></li>
-                <template v-for="(value, index) in curve.nodes">
-                    <li class="curve_node" :class="{selected: curve.selected_point == index}" :key="'node_'+index" @mousedown="slideValue(index, $event)" @touchstart="slideValue(index, $event); simulateHover($event)">
+                <template v-for="(value, index) in curve.nodes" :key="'node_'+index">
+                    <li class="curve_node" :class="{selected: curve.selected_point == index}" @mousedown="slideValue(index, $event)" @touchstart="slideValue(index, $event); simulateHover($event)">
                         <div class="curve_point"
 							v-show="value <= 256 && value >= -256"
 							:style="{bottom: ((value-curve.min)/(curve.max-curve.min))*height + 'px'}">
@@ -95,10 +95,10 @@
 	import InputGroup from './InputGroup.vue'
 	import registerEdit from '../../edits'
 	import {calculateOffset, convertTouchEvent} from './../../util'
-	import Vue from 'vue'
+	import { nextTick } from 'vue'
 	import {
 		Trash, Copy
-	} from 'lucide-vue'
+	} from '@lucide/vue'
 
 	function toCatmullRomBezier( points, tension = 0.5, closing = false) {
 		// sets tension [0.0, 1.0] +/-
@@ -411,7 +411,7 @@
 		},
 		watch: {
 			'curve.svg_needs_update'(v) {
-				Vue.nextTick(() => {
+				nextTick(() => {
 					if (v) this.updateSVG()
 					this.curve.svg_needs_update = false;
 				})

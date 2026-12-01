@@ -81,7 +81,7 @@ import {
 	Zap,
 	Plus,
 	HelpCircle,
-} from 'lucide-vue'
+} from '@lucide/vue'
 import EventList from './Sidebar/EventList.vue';
 import ListAddButton from './Form/ListAddButton.vue';
 

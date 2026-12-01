@@ -6,49 +6,32 @@
 		"name": "JannisX11",
 		"email": "info@blockbench.net"
 	},
+	"type": "module",
+	"main": "",
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/JannisX11/snowstorm"
 	},
 	"license": "GPL-3.0-or-later",
 	"scripts": {
-		"dev": "npm run development",
-		"development": "webpack --config webpack.config.js",
-		"watch": "webpack --config webpack.config.js watch",
-		"watch-poll": "webpack --config webpack.config.js watch -- --watch-options-poll=1000",
-		"hot": "webpack --config webpack.config.js watch --hot",
-		"production": "webpack --config webpack.config.js",
-		"extension": "npm run dev",
+		"dev": "vite",
+		"build": "vite build",
 		"build-extension": "cd ./vscode_extension && vsce package"
 	},
 	"devDependencies": {
-		"cross-env": "^7.0.3",
-		"css-loader": "^5.0.2",
-		"raw-loader": "^4.0.2",
-		"style-loader": "^2.0.0",
-		"ts-loader": "^9.6.2",
-		"typescript": "^6.0.3",
-		"url-loader": "^4.1.0",
-		"vue-loader": "^15.11.1",
-		"vue-style-loader": "^4.1.2",
-		"vue-template-compiler": "^2.6.12",
-		"webpack": "^5.91.0",
-		"webpack-bundle-size-analyzer": "^3.1.0",
-		"webpack-cli": "^5.1.4",
-		"webpack-dev-server": "^5.0.2"
+		"@types/node": "^26.6.11",
+		"@vitejs/plugin-vue": "^6.1.0",
+		"typescript": "^7.0.2",
+		"vite": "^8.4.0"
 	},
 	"dependencies": {
+		"@lucide/vue": "^1.85.0",
 		"@types/three": "^0.134.0",
-		"bootstrap": "^4.6.2",
 		"fflate": "^0.7.3",
-		"lucide-vue": "^0.298.0",
 		"molangjs": "^1.6.6",
-		"prismjs": "^1.28.0",
-		"root": "github:JannisX11/vue-prism-editor",
 		"three": "^0.134.0",
-		"vue": "^2.7.16",
+		"vue": "^3.5.46",
 		"vue-color": "^2.8.2",
-		"vue-prism-component": "^1.2.0",
 		"wintersky": "^1.4.0"
 	}
 }

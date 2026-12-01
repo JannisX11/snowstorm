@@ -32,7 +32,7 @@ import {
 	Palette,
 	Zap
 
-} from 'lucide-vue'
+} from '@lucide/vue'
 import Data from '../../input_structure'
 
 export default {

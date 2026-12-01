@@ -26,8 +26,8 @@
 </template>
 
 <script>
-import { Plus, X, GripVertical, ChevronDown, ChevronRight } from 'lucide-vue'
-import Vue from 'vue';
+import { Plus, X, GripVertical, ChevronDown, ChevronRight } from '@lucide/vue'
+import { defineComponent } from 'vue';
 import EventSubpart from './EventSubpart.vue';
 import registerEdit from '../../edits';
 import { Config } from '../../emitter';
@@ -35,7 +35,7 @@ import { guid } from '../../util';
 import sort from '../../sort'
 import ListAddButton from '../Form/ListAddButton.vue';
 
-Vue.component('event-subpart', EventSubpart);
+defineComponent('event-subpart', EventSubpart);
 
 export default {
 	name: 'event-list',

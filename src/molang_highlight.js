@@ -1,6 +1,6 @@
-import Prism from 'prismjs/components/prism-core';
+//import Prism from 'prismjs/components/prism-core';
 import Languages from "./languages";
 
 export function highlightMolang(code) {
-    return Prism.highlight(code, Languages.molang);
+    return code//Prism.highlight(code, Languages.molang);
 }

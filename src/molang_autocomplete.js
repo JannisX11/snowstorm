@@ -1,5 +1,5 @@
 import Data, { forEachInput } from "./input_structure";
-import Prism from 'prismjs/components/prism-core';
+// import Prism from 'prismjs/components/prism-core';
 import {
     RootTokens,
     MolangQueries,

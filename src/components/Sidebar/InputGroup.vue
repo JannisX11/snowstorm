@@ -181,15 +181,16 @@ import {
 	ChevronUp,
 	Plus,
 	X,
-} from 'lucide-vue'
+} from '@lucide/vue'
 
 
 import getAutocompleteData from './../../molang_autocomplete'
 import getPathAutocompleteData from './../../path_autocomplete'
-import 'root/packages/vue-prism-editor/dist/prismeditor.min.css';
-import Prism from 'prismjs/components/prism-core';
-import {PrismEditor} from "root/packages/vue-prism-editor";
-import "prismjs/themes/prism-okaidia.css";
+//import 'root/packages/vue-prism-editor/dist/prismeditor.min.css';
+//import Prism from 'prismjs/components/prism-core';
+//import {PrismEditor} from "root/packages/vue-prism-editor";
+//import "prismjs/themes/prism-okaidia.css";
+import PrismEditor from '../PrismEditor.vue'
 
 import Languages from './../../languages';
 import { guid } from '../../util';
@@ -225,7 +226,7 @@ export default {
 		},
 		highlightMolang,
 		highlightGeneric(code) {
-			return Prism.highlight(code, Languages.generic)
+			//return Prism.highlight(code, Languages.generic)
 		},
 		autocomplete(text, position) {
 			return getAutocompleteData(text, position, 'input')

@@ -37,7 +37,7 @@ import {importFile,	loadPreset,	startNewProject} from '../import'
 import {View} from './Preview.vue'
 
 import vscode from '../vscode_extension'
-import { Share2, HelpCircle, FilePlus, CheckSquare, Square, Camera, FileUp, Save, MessagesSquare, BookOpenCheck, Sigma, Bug, LineChart, PlaySquare, File } from 'lucide-vue'
+import { Share2, HelpCircle, FilePlus, CheckSquare, Square, Camera, FileUp, Save, MessagesSquare, BookOpenCheck, Sigma, Bug, LineChart, PlaySquare, File } from '@lucide/vue'
 import { shareParticle } from '../share'
 import { generateFile } from '../export'
 import { Texture } from '../texture_edit'

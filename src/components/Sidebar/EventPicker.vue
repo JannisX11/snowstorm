@@ -17,7 +17,7 @@
 </template>
 
 <script>
-import { Plus, Zap } from 'lucide-vue'
+import { Plus, Zap } from '@lucide/vue'
 import { Config } from '../../emitter';
 
 export default {

@@ -11,7 +11,7 @@
 import {
 	Square,
 	CheckSquare
-} from 'lucide-vue'
+} from '@lucide/vue'
 
 
 export default {

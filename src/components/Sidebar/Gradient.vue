@@ -47,12 +47,12 @@
 </template>
 
 <script>
-import Vue from 'vue'
 import VueColor from 'vue-color'
 import Gradient from './../../gradient'
 import {convertTouchEvent, InputMolangParser} from './../../util'
-import Prism from 'prismjs/components/prism-core';
-import {PrismEditor} from "root/packages/vue-prism-editor";
+//import Prism from 'prismjs/components/prism-core';
+//import {PrismEditor} from "root/packages/vue-prism-editor";
+import PrismEditor from '../PrismEditor.vue'
 import Languages from './../../languages';
 import { highlightMolang } from '../../molang_highlight';
 import getAutocompleteData from '../../molang_autocomplete';
@@ -89,7 +89,7 @@ export default {
 					channel = Math.clamp(Math.round(channel), 0, 255);
 					return channel.toString(16);
 				}).join('');
-				Vue.set(point, 'color', color);
+				point.color = color;
 			} else {
 				let arr = [
 					point.color.substring(1, 3),
@@ -101,7 +101,7 @@ export default {
 					number = Math.round(number * 1000) / 1000;
 					return number.toString();
 				});
-				Vue.set(point, 'color', arr);
+				point.color = arr;
 			}
 			registerEdit('change gradient');
 		},

@@ -122,12 +122,13 @@
 
 <script>
 
-import Vue from 'vue';
+
 import { guid } from '../../util';
-import { Plus, X, GripHorizontal, Upload, FilePlus2, ImagePlus, Pencil } from 'lucide-vue'
-import Prism from 'prismjs/components/prism-core';
-import {PrismEditor} from "root/packages/vue-prism-editor";
-import "prismjs/themes/prism-okaidia.css";
+import { Plus, X, GripHorizontal, Upload, FilePlus2, ImagePlus, Pencil } from '@lucide/vue'
+//import Prism from 'prismjs/components/prism-core';
+//import {PrismEditor} from "root/packages/vue-prism-editor";
+//import "prismjs/themes/prism-okaidia.css";
+import PrismEditor from '../PrismEditor.vue'
 import Languages from './../../languages';
 import vscode from '../../vscode_extension';
 import getAutocompleteData from '../../molang_autocomplete';
@@ -166,34 +167,34 @@ export default {
 	}},
 	methods: {
 		createSequenceSection() {
-			Vue.set(this.subpart, 'sequence', [{
+			this.subpart.sequence = [{
 				uuid: guid()
-			}]);
+			}];
 			this.modifyEvent();
 		},
 		createRandomizeSection() {
-			Vue.set(this.subpart, 'randomize', [{
+			this.subpart.randomize = [{
 				uuid: guid(),
 				weight: 1
-			}]);
+			}];
 			this.modifyEvent();
 		},
 		createParticleSection() {
-			Vue.set(this.subpart, 'particle_effect', {
+			this.subpart.particle_effect = {
 				effect: '',
 				type: 'emitter',
 				pre_effect_expression: '',
-			});
+			};
 			this.modifyEvent();
 		},
 		createSoundSection() {
-			Vue.set(this.subpart, 'sound_effect', {
+			this.subpart.sound_effect = {
 				event_name: ''
-			});
+			};
 			this.modifyEvent();
 		},
 		createExpressionSection() {
-			Vue.set(this.subpart, 'expression', '');
+			this.subpart.expression = '';
 			this.modifyEvent();
 		},
 		addSequenceOption() {
@@ -214,27 +215,27 @@ export default {
 		removeSequenceOption(option) {
 			this.subpart.sequence.remove(option);
 			if (this.subpart.sequence.length == 0) {
-				Vue.delete(this.subpart, 'sequence');
+				delete this.subpart.sequence;
 			}
 			this.modifyEvent();
 		},
 		removeRandomizeOption(option) {
 			this.subpart.randomize.remove(option);
 			if (this.subpart.randomize.length == 0) {
-				Vue.delete(this.subpart, 'randomize');
+				delete this.subpart.randomize;
 			}
 			this.modifyEvent();
 		},
 		disableParticleSection() {
-			Vue.delete(this.subpart, 'particle_effect');
+			delete this.subpart.particle_effect;
 			this.modifyEvent();
 		},
 		disableSoundSection() {
-			Vue.delete(this.subpart, 'sound_effect');
+			delete this.subpart.sound_effect;
 			this.modifyEvent();
 		},
 		disableExpressionSection() {
-			Vue.delete(this.subpart, 'expression');
+			delete this.subpart.expression;
 			this.modifyEvent();
 		},
 		async selectParticleFile() {

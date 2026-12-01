@@ -46,7 +46,7 @@
 </template>
 
 <script>
-import Vue from 'vue';
+import { nextTick } from 'vue';
 import MenuBar from './MenuBar.vue';
 import Sidebar from './Sidebar.vue';
 import HelpPanel from './HelpPanel.vue';
@@ -56,9 +56,9 @@ import WarningDialog from './WarningDialog.vue';
 import ExpressionBar from './ExpressionBar.vue';
 import InfoBox from './InfoBox.vue';
 import vscode from '../vscode_extension';
-import {SlidersHorizontal, FileJson, Move3D, HelpCircle} from 'lucide-vue'
+import {SlidersHorizontal, FileJson, Move3D, HelpCircle} from '@lucide/vue'
 import Logo from './Sidebar/Logo.vue';
-import {PanelLeftOpen} from "lucide-vue";
+import {PanelLeftOpen} from "@lucide/vue";
 
 if (!vscode) {
 	var startup_count = localStorage.getItem('snowstorm_startup_count') || 0;
@@ -115,7 +115,7 @@ export default {
 		setTab(tab) {
 			this.previous_tab = this.tab;
 			this.tab = tab
-			Vue.nextTick(() => {
+			nextTick(() => {
 				this.$refs.preview.updateSize();
 			})
 		},
@@ -128,7 +128,7 @@ export default {
 		async openHelpPage(tab_key, group_key) {
 			this.is_help_panel_open = true;
 			if (portrait_view) this.setTab('help');
-			await Vue.nextTick();
+			await nextTick();
 			this.$refs.help_panel.openPage(tab_key, group_key);
 		},
 		setSidebarSize(size, original_size) {
@@ -164,7 +164,7 @@ export default {
 		},
 		toggleSidebar() {
 			this.is_sidebar_open = !this.is_sidebar_open;
-			Vue.nextTick(() => {
+			nextTick(() => {
 				this.$refs.preview.updateSize();
 				this.$refs.sidebar.updateSize();
 			});

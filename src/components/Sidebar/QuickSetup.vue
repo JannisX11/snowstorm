@@ -142,7 +142,7 @@ import {
 	Bomb,
 	Timer,
 	CreativeCommons,
-} from 'lucide-vue'
+} from '@lucide/vue'
 import Checkbox from '../Form/Checkbox.vue'
 import { Texture } from '../../texture_edit';
 

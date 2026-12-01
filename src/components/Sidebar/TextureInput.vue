@@ -124,7 +124,7 @@ import {
 	Undo,
 	Redo,
 
-} from 'lucide-vue'
+} from '@lucide/vue'
 import Input from '../../input'
 import Molang from 'molangjs'
 import { Texture } from '../../texture_edit';

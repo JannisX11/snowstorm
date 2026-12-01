@@ -1,9 +1,9 @@
-import Vue from 'vue'
 import {Emitter, Config} from './emitter'
 import Data from './input_structure'
 import Input from './input'
 import {guid} from './util'
 import registerEdit from './edits'
+import { nextTick } from 'vue'
 
 class Curve {
 	constructor(data = 0) {
@@ -85,7 +85,7 @@ class Curve {
 		}
 
 		setTimeout(() => {
-			Vue.nextTick(() => this.updateSVG())
+			nextTick(() => this.updateSVG())
 		}, 20);
 	}
 	updateSVG() {
@@ -170,7 +170,7 @@ class Curve {
 
 function updateCurvesPanel() {
 	if (Data.variables.curves._folded) return;
-	Vue.nextTick(() => {
+	nextTick(() => {
 		Data.variables.curves.curves.forEach(curve => {
 			curve.svg_needs_update = true;
 		})

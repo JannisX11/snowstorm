@@ -6,7 +6,7 @@
 
 <script>
 
-import {Plus} from 'lucide-vue'
+import {Plus} from '@lucide/vue'
 
 
 export default {

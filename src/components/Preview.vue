@@ -80,7 +80,7 @@
         Hash,
         X,
         CheckCheck
-    } from 'lucide-vue'
+    } from '@lucide/vue'
     import {EditListeners} from '../edits'
     import {updateVariablePlaceholderList, bakePlaceholderVariable} from './../variable_placeholders'
     import { createReferenceBlock, createReferencePlayer } from '../references.ts';

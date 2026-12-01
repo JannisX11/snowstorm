@@ -30,14 +30,14 @@
 
 <script>
 import HelpData from './../help'
-import { X, ChevronLeft, Watch } from 'lucide-vue'
+import { X, ChevronLeft, Watch } from '@lucide/vue'
 import HelpText from './HelpPanel/HelpText.vue';
 import HelpInputList from './HelpPanel/HelpInputList.vue';
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 
 // Manually register globally to avoid circular reference
-Vue.component('HelpInputList', HelpInputList);
-Vue.component('HelpText', HelpText);
+defineComponent('HelpInputList', HelpInputList);
+defineComponent('HelpText', HelpText);
 
 export default {
 	name: 'help-panel',

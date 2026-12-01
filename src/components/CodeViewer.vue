@@ -3,16 +3,16 @@
         <div class="menu">
             <button @click="copy()"><Copy :size="20" />Copy</button>
         </div>
-		<prism language="json">{{ code }}</prism>
+		<!--prism language="json">{{ code }}</prism-->
     </main>
 </template>
 
 <script>
-import 'prismjs'
-import 'prismjs/themes/prism-okaidia.css'
-import 'prismjs/components/prism-json'
-import Prism from 'vue-prism-component'
-import {Copy} from 'lucide-vue'
+// import 'prismjs'
+// import 'prismjs/themes/prism-okaidia.css'
+// import 'prismjs/components/prism-json'
+// import Prism from 'vue-prism-component'
+import {Copy} from '@lucide/vue'
 
 import {generateFile} from '../export'
 import {EditListeners} from '../edits'
@@ -30,7 +30,7 @@ function selectText(element) {
 
 export default {
 	name: 'code-viewer',
-	components: {Prism, Copy},
+	components: {Copy},
 	data() {return {
 		code: compileJSON(generateFile())
 	}},
